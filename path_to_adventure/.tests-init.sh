@@ -25,7 +25,7 @@ export HARDMODE=0
 # If we want the score to be on the right side of the SAME line as the 
 #  player types their commands, replace the "\n" with "\[\e[600D\]".
 export PROMPT_SCORE='\[\e[600C\e[8D\]$(__pta_style-score)\n'
-export NORMALMODE_PROMPT=$PROMPT_SCORE'\[\e[01;32m\]\u\[\e[0m\]:\[\e[01;34m\]\w\[\e[0m\] \[\e[01;33m\]\$\[\e[0m\] '
+export NORMALMODE_PROMPT=$PROMPT_SCORE'\[\e[01;32m\]\u\[\e[0m\]:\[\e[01;34m\]$(__pta_prompt_path)\[\e[0m\] \[\e[01;33m\]\$\[\e[0m\] '
 export PS1=$NORMALMODE_PROMPT
 
 

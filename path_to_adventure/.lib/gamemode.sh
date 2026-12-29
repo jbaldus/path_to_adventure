@@ -1,5 +1,42 @@
 #!/bin/bash
 
+# Show only the part of the prompt path that starts at the game world.
+# The world is normally a symlink to a temporary overlay directory.
+function __pta_prompt_path {
+    local current="$PWD"
+    local world="${WORLD:-/World}"
+    world="${world%/}"
+    local label="/${world##*/}"
+
+    # Preserve the logical path used by the player.
+    case "$current" in
+        "$world") printf '%s' "$label"; return;;
+        "$world"/*) printf '%s/%s' "$label" "${current#"$world"/}"; return;;
+    esac
+
+    # Also support players who change to a physical directory (cd -P).
+    local physical_world physical_current
+    if physical_world=$(cd -P -- "$world" >/dev/null 2>&1 && pwd -P) &&
+        physical_current=$(pwd -P 2>/dev/null); then
+        case "$physical_current" in
+            "$physical_world") printf '%s' "$label"; return;;
+            "$physical_world"/*)
+                printf '%s/%s' "$label" "${physical_current#"$physical_world"/}"
+                return;;
+        esac
+    fi
+
+    # Outside the world, retain the usual home-relative path display.
+    if [[ -n ${HOME:-} && "$current" == "$HOME" ]]; then
+        printf '~'
+    elif [[ -n ${HOME:-} && "$current" == "$HOME/"* ]]; then
+        printf '~/%s' "${current#"$HOME"/}"
+    else
+        printf '%s' "$current"
+    fi
+}
+
+
 function set_mode {
     echo ""
     echo "Are you up for a challenge?"
